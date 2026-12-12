@@ -1,4 +1,4 @@
 # Muraqabah-Android
-A smart step to stay safe from digital jinah.
-Get Muraqabah 
+A smart step to stay safe from digital jinah.<br>
+Get Muraqabah <br>
 https://shahriarnafissiam.github.io/Muraqabah-Android/
