@@ -1,0 +1,1130 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Muraqabah — Stay safe from digital fitnah</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@500;600;700;800&family=Hind+Siliguri:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
+  <style>
+    :root {
+      --c1: rgb(11, 27, 63);
+      --c2: rgb(2, 5, 11);
+      --txt: #f8fafc;
+      --mut: #94a3b8;
+    }
+
+    * { box-sizing: border-box; }
+
+    html {
+      margin: 0;
+      padding: 0;
+      max-width: 100%;
+      overflow-x: hidden;
+      background-color: #050811;
+    }
+
+    body {
+      margin: 0;
+      padding: 0;
+      max-width: 100%;
+      overflow-x: hidden;
+      background: transparent;
+      color: var(--txt);
+      font-family: "Poppins", "Hind Siliguri", -apple-system, BlinkMacSystemFont, sans-serif;
+    }
+
+    .font-bn { font-family: "Hind Siliguri", "Poppins", sans-serif; }
+    .font-mono-code { font-family: "JetBrains Mono", monospace; }
+
+    /* Serene Scroll-Reactive Gradient Stage */
+    #bg-stage {
+      position: fixed;
+      inset: 0;
+      z-index: -1;
+      pointer-events: none;
+      background:
+        radial-gradient(110% 520px at 50% -30px, rgba(16, 185, 129, 0.28) 0%, rgba(14, 116, 144, 0.20) 36%, rgba(11, 27, 63, 0.12) 66%, transparent 100%),
+        radial-gradient(75% 360px at 84% 6%, rgba(56, 189, 248, 0.16) 0%, transparent 62%),
+        radial-gradient(90% 420px at 50% 0%, var(--c1), rgba(10, 25, 38, 0.35) 55%, transparent 85%),
+        linear-gradient(180deg, #0b1c26 0%, var(--c2) 34%, #070c16 68%, #050811 100%);
+    }
+
+    .nav-glass {
+      background: linear-gradient(180deg, rgba(16, 36, 44, 0.44) 0%, rgba(8, 16, 28, 0.30) 100%);
+      backdrop-filter: blur(22px) saturate(180%);
+      -webkit-backdrop-filter: blur(22px) saturate(180%);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+      box-shadow: 0 8px 32px -12px rgba(0, 0, 0, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.14);
+    }
+
+    .hero-title {
+      letter-spacing: -0.03em;
+      line-height: 1.08;
+    }
+
+    /* Premium Gradient Cards (VidFlix-inspired Dark Tinted Glass) */
+    .card-base {
+      border-radius: 22px;
+      backdrop-filter: blur(20px) saturate(140%);
+      -webkit-backdrop-filter: blur(20px) saturate(140%);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.14), 0 20px 45px -20px rgba(0, 0, 0, 0.75);
+      transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.3s ease, box-shadow 0.3s ease;
+    }
+
+    .card-base:hover {
+      transform: translateY(-4px);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.24), 0 26px 55px -18px rgba(0, 0, 0, 0.85);
+    }
+
+    .grad-card-red {
+      background: linear-gradient(155deg, rgba(225, 29, 72, 0.24) 0%, rgba(16, 12, 18, 0.92) 55%, #090a0f 100%);
+      border: 1px solid rgba(244, 63, 94, 0.28);
+    }
+    .grad-card-red:hover { border-color: rgba(244, 63, 94, 0.55); }
+
+    .grad-card-green {
+      background: linear-gradient(155deg, rgba(16, 185, 129, 0.23) 0%, rgba(10, 18, 16, 0.92) 55%, #080b0a 100%);
+      border: 1px solid rgba(52, 211, 153, 0.28);
+    }
+    .grad-card-green:hover { border-color: rgba(52, 211, 153, 0.55); }
+
+    .grad-card-navy {
+      background: linear-gradient(155deg, rgba(56, 189, 248, 0.22) 0%, rgba(11, 18, 36, 0.92) 55%, #070a12 100%);
+      border: 1px solid rgba(56, 189, 248, 0.28);
+    }
+    .grad-card-navy:hover { border-color: rgba(56, 189, 248, 0.55); }
+
+    .grad-card-pink {
+      background: linear-gradient(155deg, rgba(244, 114, 182, 0.20) 0%, rgba(255, 255, 255, 0.05) 38%, rgba(13, 11, 18, 0.94) 100%);
+      border: 1px solid rgba(244, 114, 182, 0.28);
+    }
+    .grad-card-pink:hover { border-color: rgba(244, 114, 182, 0.55); }
+
+    .grad-card-sky {
+      background: linear-gradient(155deg, rgba(125, 211, 252, 0.20) 0%, rgba(12, 18, 28, 0.92) 55%, #080a10 100%);
+      border: 1px solid rgba(125, 211, 252, 0.28);
+    }
+    .grad-card-sky:hover { border-color: rgba(125, 211, 252, 0.55); }
+
+    .grad-card-rose {
+      background: linear-gradient(155deg, rgba(251, 113, 133, 0.20) 0%, rgba(251, 191, 36, 0.06) 40%, rgba(14, 11, 14, 0.94) 100%);
+      border: 1px solid rgba(251, 113, 133, 0.28);
+    }
+        .grad-card-rose:hover { border-color: rgba(251, 113, 133, 0.55); }
+
+    .grad-card-amber {
+      background: linear-gradient(155deg, rgba(245, 158, 11, 0.22) 0%, rgba(20, 15, 8, 0.92) 55%, #0a0906 100%);
+      border: 1px solid rgba(251, 191, 36, 0.28);
+    }
+    .grad-card-amber:hover { border-color: rgba(251, 191, 36, 0.55); }
+
+    .grad-card-glass {
+      background: linear-gradient(155deg, rgba(255, 255, 255, 0.08) 0%, rgba(255, 255, 255, 0.02) 100%);
+      border: 1px solid rgba(255, 255, 255, 0.13);
+    }
+    .grad-card-glass:hover { border-color: rgba(255, 255, 255, 0.28); }
+
+    .card-premium-glass {
+      background: linear-gradient(145deg, rgba(16, 185, 129, 0.20) 0%, rgba(13, 30, 58, 0.84) 52%, rgba(99, 102, 241, 0.22) 100%);
+      border: 1px solid rgba(110, 231, 183, 0.34);
+      backdrop-filter: blur(26px) saturate(175%);
+      -webkit-backdrop-filter: blur(26px) saturate(175%);
+      box-shadow:
+        inset 0 1px 1px rgba(255, 255, 255, 0.28),
+        inset 0 -1px 1px rgba(56, 189, 248, 0.16),
+        0 24px 60px -18px rgba(16, 185, 129, 0.28);
+    }
+
+    .text-grad-brand {
+      background: linear-gradient(135deg, #ffffff 0%, #5eead4 55%, #38bdf8 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    .text-grad-hero {
+      background: linear-gradient(125deg, #6ee7b7 0%, #38bdf8 52%, #a78bfa 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    /* Premium Frosted Glass Emerald Download Button with Animated Shine Sweep */
+    @keyframes shineSweep {
+      0% { transform: translateX(-140%) skewX(-22deg); }
+      38%, 100% { transform: translateX(240%) skewX(-22deg); }
+    }
+
+    .btn-green-glow {
+      position: relative;
+      overflow: hidden;
+      background: linear-gradient(135deg, rgba(52, 211, 153, 0.34) 0%, rgba(16, 185, 129, 0.15) 55%, rgba(45, 212, 191, 0.24) 100%);
+      border: 1px solid rgba(110, 231, 183, 0.60);
+      color: #f0fdf4;
+      text-shadow: 0 1px 2px rgba(0, 0, 0, 0.25);
+      backdrop-filter: blur(20px) saturate(185%);
+      -webkit-backdrop-filter: blur(20px) saturate(185%);
+      box-shadow:
+        inset 0 1px 1px rgba(255, 255, 255, 0.50),
+        inset 0 -1px 1px rgba(52, 211, 153, 0.22),
+        0 8px 28px -6px rgba(52, 211, 153, 0.56);
+      transition: transform 0.22s ease, box-shadow 0.22s ease, background 0.22s ease, border-color 0.22s ease;
+    }
+    .btn-green-glow::after {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 48%;
+      height: 100%;
+      background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.46), transparent);
+      animation: shineSweep 3.4s ease-in-out infinite;
+      pointer-events: none;
+    }
+    .btn-green-glow:hover {
+      transform: translateY(-2px);
+      background: linear-gradient(135deg, rgba(52, 211, 153, 0.48) 0%, rgba(16, 185, 129, 0.26) 55%, rgba(45, 212, 191, 0.36) 100%);
+      border-color: rgba(167, 243, 208, 0.78);
+      box-shadow:
+        inset 0 1px 1px rgba(255, 255, 255, 0.60),
+        inset 0 -1px 1px rgba(52, 211, 153, 0.30),
+        0 12px 36px -4px rgba(52, 211, 153, 0.78);
+    }
+
+    .btn-glass-pill {
+      background: linear-gradient(135deg, rgba(52, 211, 153, 0.20) 0%, rgba(255, 255, 255, 0.08) 100%);
+      border: 1px solid rgba(110, 231, 183, 0.40);
+      color: #ecfdf5;
+      backdrop-filter: blur(14px) saturate(160%);
+      -webkit-backdrop-filter: blur(14px) saturate(160%);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.30);
+      transition: background 0.2s ease, border-color 0.2s ease;
+    }
+    .btn-glass-pill:hover {
+      background: linear-gradient(135deg, rgba(52, 211, 153, 0.32) 0%, rgba(255, 255, 255, 0.14) 100%);
+      border-color: rgba(110, 231, 183, 0.65);
+    }
+
+    /* Violet / Indigo Glow GitHub Button */
+    .btn-violet-glow {
+      background: linear-gradient(135deg, rgba(139, 92, 246, 0.28) 0%, rgba(59, 130, 246, 0.22) 100%);
+      border: 1px solid rgba(167, 139, 250, 0.48);
+      color: #f5f3ff;
+      box-shadow: 0 10px 28px -8px rgba(139, 92, 246, 0.50);
+      backdrop-filter: blur(12px);
+      transition: transform 0.22s ease, box-shadow 0.22s ease, background 0.22s ease;
+    }
+    .btn-violet-glow:hover {
+      transform: translateY(-2px);
+      background: linear-gradient(135deg, rgba(139, 92, 246, 0.42) 0%, rgba(59, 130, 246, 0.34) 100%);
+      box-shadow: 0 14px 34px -6px rgba(139, 92, 246, 0.72);
+    }
+
+    /* Scroll Reveal Animations */
+    .reveal {
+      opacity: 0;
+      will-change: transform, opacity;
+      transition: opacity 0.75s cubic-bezier(0.22, 1, 0.36, 1), transform 0.75s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .anim-fade-up { transform: translateY(30px); }
+    .anim-zoom-in { transform: scale(0.92); }
+    .anim-slide-left { transform: translateX(-34px); }
+    .anim-slide-right { transform: translateX(34px); }
+    .anim-flip-up { transform: perspective(800px) rotateX(10deg) translateY(22px); }
+    .reveal.in-view { opacity: 1; transform: none; }
+
+    @keyframes floatLogo {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-6px); }
+    }
+    .logo-float { animation: floatLogo 4.5s ease-in-out infinite; }
+  </style>
+</head>
+<body class="antialiased selection:bg-emerald-400/30 selection:text-white">
+  <div id="bg-stage"></div>
+
+  <!-- Minimal Sticky Navbar -->
+  <header class="nav-glass sticky top-0 z-50">
+    <div class="mx-auto flex max-w-5xl items-center justify-between gap-2 px-4 py-3 sm:px-6">
+      <a href="#top" class="flex min-w-0 items-center gap-2.5">
+        <img
+          src="assets/logo.jpg"
+          alt="Muraqabah"
+          class="h-8 w-8 shrink-0 rounded-xl object-cover ring-1 ring-white/25 sm:h-9 sm:w-9"
+        />
+        <span class="text-grad-brand truncate text-base font-extrabold tracking-tight sm:text-lg">
+          Muraqabah
+        </span>
+      </a>
+
+      <nav class="hidden items-center gap-6 text-xs font-semibold text-slate-300 lg:flex">
+        <a href="#features" class="transition hover:text-white" data-i18n="navFeatures">Features</a>
+        <a href="#about-app" class="transition hover:text-white" data-i18n="navAbout">About App</a>
+        <a href="#install" class="transition hover:text-white" data-i18n="navInstall">Install</a>
+        <a href="#safety" class="transition hover:text-white" data-i18n="navSafety">Safety &amp; Privacy</a>
+        <a href="#releases" class="transition hover:text-white" data-i18n="navReleases">Versions</a>
+      </nav>
+
+      <div class="flex shrink-0 items-center gap-2">
+        <button
+          id="lang-toggle-btn"
+          type="button"
+          class="inline-flex items-center gap-1 rounded-full border border-white/20 bg-white/10 px-2.5 py-1.5 text-xs font-bold text-white transition hover:bg-white/20"
+        >
+          <i data-lucide="languages" class="h-3.5 w-3.5 text-emerald-400"></i>
+          <span id="lang-label">বাংলা</span>
+        </button>
+
+        <a
+          href="#download"
+          class="btn-green-glow inline-flex items-center gap-1.5 rounded-full px-3.5 py-1.5 text-xs font-bold sm:px-4 sm:py-2"
+        >
+          <i data-lucide="download" class="h-3.5 w-3.5"></i>
+          <span data-i18n="navDownload">Download</span>
+        </a>
+
+        <button
+          id="mobile-menu-btn"
+          type="button"
+          aria-label="Menu"
+          class="inline-flex items-center justify-center rounded-lg border border-white/15 bg-white/5 p-1.5 text-slate-200 lg:hidden"
+        >
+          <i data-lucide="menu" class="h-5 w-5"></i>
+        </button>
+      </div>
+    </div>
+
+    <div id="mobile-menu" class="hidden border-t border-white/10 bg-black/80 px-4 py-4 backdrop-blur-xl lg:hidden">
+      <div class="flex flex-col gap-3 text-sm font-medium text-slate-200">
+        <a href="#features" class="mobile-nav-link py-1" data-i18n="navFeatures">Features</a>
+        <a href="#about-app" class="mobile-nav-link py-1" data-i18n="navAbout">About App</a>
+        <a href="#install" class="mobile-nav-link py-1" data-i18n="navInstall">Install</a>
+        <a href="#safety" class="mobile-nav-link py-1" data-i18n="navSafety">Safety &amp; Privacy</a>
+        <a href="#releases" class="mobile-nav-link py-1" data-i18n="navReleases">Versions</a>
+      </div>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- Hero Section (No Hero Logo — Clean Editorial Typography & Spacing) -->
+    <section class="mx-auto max-w-5xl px-4 pb-12 pt-14 sm:px-6 sm:pt-20">
+      <div class="max-w-2xl text-left">
+        <div class="reveal anim-fade-up in-view mb-6">
+          <span id="hero-badge-text" class="font-mono-code inline-block rounded-full border border-white/15 bg-white/5 px-3.5 py-1.5 text-[11px] font-semibold tracking-wide text-emerald-300">
+            v10.8 · free &amp; open source · Android 8.0+
+          </span>
+        </div>
+
+        <h1 class="reveal anim-fade-up in-view hero-title text-4xl font-extrabold leading-[1.06] tracking-[-0.03em] text-white sm:text-6xl" data-i18n="heroTitle">
+          Stay safe from <span class="text-grad-hero">digital fitnah.</span>
+        </h1>
+
+        <p class="reveal anim-fade-up in-view font-bn mt-5 text-lg font-bold leading-snug text-amber-300 sm:text-2xl" data-i18n="heroSubBn">
+          ডিজিটাল ফিতনা ও অপ্রয়োজনীয় স্ক্রলিং থেকে নিজেকে সুরক্ষিত রাখুন।
+        </p>
+
+        <p class="reveal anim-fade-up in-view mt-5 max-w-xl text-[15px] leading-[1.7] text-slate-300 sm:text-base" data-i18n="heroDesc">
+          Muraqabah is a distraction-free Facebook &amp; digital guard for Android. It removes Reels, Stories, and algorithmic clutter, enforces mindful breaks, and blocks adult &amp; betting sites across browsers, YouTube, and Telegram.
+        </p>
+
+        <div class="reveal anim-fade-up in-view mt-8 flex flex-row flex-wrap items-center gap-2.5 sm:gap-3">
+          <button
+            id="hero-download-btn"
+            type="button"
+            class="btn-green-glow inline-flex items-center gap-1.5 rounded-full px-4 py-2.5 text-xs font-bold sm:gap-2 sm:px-6 sm:py-3.5 sm:text-sm"
+          >
+            <i data-lucide="download" class="h-3.5 w-3.5 sm:h-4 sm:w-4"></i>
+            <span id="hero-download-label">Download APK</span>
+          </button>
+
+          <a
+            href="https://github.com/shahriarnafissiam/Muraqabah-Android"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="btn-violet-glow inline-flex items-center gap-1.5 rounded-full px-4 py-2.5 text-xs font-bold sm:gap-2 sm:px-6 sm:py-3.5 sm:text-sm"
+          >
+            <i data-lucide="github" class="h-3.5 w-3.5 sm:h-4 sm:w-4"></i>
+            <span data-i18n="btnGithub">View on GitHub</span>
+          </a>
+        </div>
+
+        <p class="reveal anim-fade-up in-view mt-5 text-xs leading-relaxed text-slate-400" data-i18n="heroFootNote">
+          Signed with a consistent release key for seamless in-app updates. Works on Android 8.0 and above.
+        </p>
+      </div>
+
+      <!-- Compact Real Stats Strip (4 Gradient Cards) -->
+      <div class="mt-12 grid grid-cols-2 gap-3 sm:grid-cols-4 sm:gap-4">
+        <div class="reveal anim-fade-up card-base grad-card-green p-4 sm:p-5">
+          <div class="text-2xl font-extrabold text-emerald-300 sm:text-3xl" id="stat-downloads">0</div>
+          <div class="mt-1 text-xs font-medium text-slate-300" data-i18n="statDl">Total Downloads</div>
+        </div>
+        <div class="reveal anim-fade-up card-base grad-card-navy p-4 sm:p-5" style="transition-delay: 70ms;">
+          <div class="text-2xl font-extrabold text-sky-300 sm:text-3xl" id="stat-visitors">0</div>
+          <div class="mt-1 text-xs font-medium text-slate-300" data-i18n="statVis">Total Visitors</div>
+        </div>
+        <div class="reveal anim-fade-up card-base grad-card-pink p-4 sm:p-5" style="transition-delay: 140ms;">
+          <div class="text-2xl font-extrabold text-pink-300 sm:text-3xl" id="stat-stars">0</div>
+          <div class="mt-1 text-xs font-medium text-slate-300" data-i18n="statStars">GitHub Stars</div>
+        </div>
+        <div class="reveal anim-fade-up card-base grad-card-amber p-4 sm:p-5" style="transition-delay: 210ms;">
+          <div class="text-2xl font-extrabold text-amber-300 sm:text-3xl" id="stat-releases">0</div>
+          <div class="mt-1 text-xs font-medium text-slate-300" data-i18n="statRel">Total Releases</div>
+        </div>
+      </div>
+
+      <!-- Video Showcase Card -->
+      <div class="reveal anim-zoom-in mt-10">
+        <div class="card-base grad-card-glass overflow-hidden p-2 sm:p-3">
+          <div class="flex items-center justify-between px-3 py-2">
+            <span class="text-xs font-semibold text-slate-300" data-i18n="videoHeader">App Walkthrough</span>
+            <button
+              id="video-sound-btn"
+              type="button"
+              class="btn-glass-pill inline-flex items-center gap-1.5 rounded-full px-3 py-1 text-[11px] font-bold"
+            >
+              <i data-lucide="volume-x" class="h-3.5 w-3.5"></i>
+              <span id="video-sound-text" data-i18n="tapSound">Tap for sound</span>
+            </button>
+          </div>
+          <div class="relative aspect-video w-full overflow-hidden rounded-2xl bg-black/50">
+            <video id="demo-video" class="hidden h-full w-full object-cover" preload="auto" playsinline muted loop controls>
+            <source src="video/muraqabah-demo.mp4" type="video/mp4" />
+            </video>
+            <div id="video-placeholder" class="flex h-full w-full flex-col items-center justify-center p-5 text-center">
+              <i data-lucide="play-circle" class="mb-2 h-10 w-10 text-emerald-400"></i>
+              <h3 class="text-sm font-bold text-white sm:text-base" data-i18n="videoTitle">See Muraqabah in Action</h3>
+              <button
+                id="preview-interactive-btn"
+                type="button"
+                class="mt-3 inline-flex items-center gap-1.5 rounded-full border border-white/20 bg-white/10 px-4 py-1.5 text-xs font-semibold text-white transition hover:bg-white/20"
+              >
+                <i data-lucide="sparkles" class="h-3.5 w-3.5 text-emerald-400"></i>
+                <span data-i18n="videoBtn">Interactive UI Preview</span>
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Core Features (Each Card Uses a Distinct Premium Gradient: Red-Black, Green-Black, Navy-Dark, White-Pink, Soft-Sky, Rose) -->
+    <section id="features" class="mx-auto max-w-5xl px-4 py-14 sm:px-6 sm:py-16">
+      <div class="reveal anim-fade-up max-w-xl text-left">
+        <span class="text-sm font-extrabold uppercase tracking-wider text-rose-400" data-i18n="eyebrowFeatures">Core Features</span>
+        <h2 class="hero-title mt-2 text-2xl font-extrabold text-white sm:text-4xl" data-i18n="featHeading">
+          Smart protection, zero distraction.
+        </h2>
+      </div>
+
+      <div class="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+        <!-- Red-Black Gradient Card -->
+        <div class="reveal anim-slide-left card-base grad-card-red p-6">
+          <div class="mb-3 inline-flex h-10 w-10 items-center justify-center rounded-xl bg-rose-500/20 text-rose-300">
+            <i data-lucide="shield-alert" class="h-5 w-5"></i>
+          </div>
+          <h3 class="text-base font-bold text-white" data-i18n="f1Title">Haram Blocker</h3>
+          <p class="mt-1.5 text-xs leading-relaxed text-slate-300 sm:text-sm" data-i18n="f1Desc">
+            Smart context-aware filter blocks adult &amp; betting sites in any browser (Incognito too), YouTube, and Telegram (30ms ultra-scan), with custom keywords &amp; Quran/Hadith reminders.
+          </p>
+        </div>
+
+        <!-- Green-Black Gradient Card -->
+        <div class="reveal anim-fade-up card-base grad-card-green p-6" style="transition-delay: 70ms;">
+          <div class="mb-3 inline-flex h-10 w-10 items-center justify-center rounded-xl bg-emerald-500/20 text-emerald-300">
+            <i data-lucide="eye-off" class="h-5 w-5"></i>
+          </div>
+          <h3 class="text-base font-bold text-white" data-i18n="f2Title">Zero-Blink Clean Feed</h3>
+          <p class="mt-1.5 text-xs leading-relaxed text-slate-300 sm:text-sm" data-i18n="f2Desc">
+            Hides Facebook feed posts before render, removes Reels, Watch &amp; algorithmic suggestions, and keeps only purposeful browsing.
+          </p>
+        </div>
+
+        <!-- Navy-Dark Gradient Card -->
+        <div class="reveal anim-slide-right card-base grad-card-navy p-6" style="transition-delay: 140ms;">
+          <div class="mb-3 inline-flex h-10 w-10 items-center justify-center rounded-xl bg-sky-500/20 text-sky-300">
+            <i data-lucide="lock" class="h-5 w-5"></i>
+          </div>
+          <h3 class="text-base font-bold text-white" data-i18n="f3Title">Strict Mode &amp; Uninstall Lock</h3>
+          <p class="mt-1.5 text-xs leading-relaxed text-slate-300 sm:text-sm" data-i18n="f3Desc">
+            Prevents uninstalling Muraqabah, clearing data, or turning off Accessibility—protected by Strict Mode, Timer Lock, or Parental PIN, plus Usage Break reminders.
+          </p>
+        </div>
+
+        <!-- White-Pink Gradient Card -->
+        <div class="reveal anim-zoom-in card-base grad-card-pink p-6">
+          <div class="mb-3 inline-flex h-10 w-10 items-center justify-center rounded-xl bg-pink-400/20 text-pink-200">
+            <i data-lucide="message-square-off" class="h-5 w-5"></i>
+          </div>
+          <h3 class="text-base font-bold text-white" data-i18n="f4Title">Messenger &amp; Stories</h3>
+          <p class="mt-1.5 text-xs leading-relaxed text-slate-300 sm:text-sm" data-i18n="f4Desc">
+            Control Stories independently from Clean Feed and block Messenger icons, chat popups &amp; /messages tabs permanently or for up to 3 hours.
+          </p>
+        </div>
+
+        <!-- Soft Sky-Blue Gradient Card -->
+        <div class="reveal anim-flip-up card-base grad-card-sky p-6" style="transition-delay: 70ms;">
+          <div class="mb-3 inline-flex h-10 w-10 items-center justify-center rounded-xl bg-sky-300/20 text-sky-200">
+            <i data-lucide="smartphone-nfc" class="h-5 w-5"></i>
+          </div>
+          <h3 class="text-base font-bold text-white" data-i18n="f5Title">FB Blocker &amp; Private DNS</h3>
+          <p class="mt-1.5 text-xs leading-relaxed text-slate-300 sm:text-sm" data-i18n="f5Desc">
+            Blocks Facebook &amp; Lite installation from Play Store or APKs while locked, plus guided network-level Private DNS (Extended Protection) active 24/7.
+          </p>
+        </div>
+
+        <!-- Soft Light-Red / Rose Gradient Card -->
+        <div class="reveal anim-zoom-in card-base grad-card-rose p-6" style="transition-delay: 140ms;">
+          <div class="mb-3 inline-flex h-10 w-10 items-center justify-center rounded-xl bg-rose-400/20 text-rose-200">
+            <i data-lucide="users" class="h-5 w-5"></i>
+          </div>
+          <h3 class="text-base font-bold text-white" data-i18n="f6Title">Cloud Parental Control</h3>
+          <p class="mt-1.5 text-xs leading-relaxed text-slate-300 sm:text-sm" data-i18n="f6Desc">
+            Link a guardian account for daily usage sync, remote lock/unlock, and password-protected approval—plus an 11-step Quick Tour &amp; in-screen APK updater.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- About App (Screenshots) -->
+    <section id="about-app" class="mx-auto max-w-5xl px-4 py-14 sm:px-6 sm:py-16">
+      <div class="reveal anim-fade-up max-w-xl text-left">
+        <span class="text-sm font-extrabold uppercase tracking-wider text-emerald-400" data-i18n="eyebrowAbout">About App</span>
+        <h2 class="hero-title mt-2 text-2xl font-extrabold text-white sm:text-4xl" data-i18n="aboutTitle">
+          Clean, bilingual interface.
+        </h2>
+      </div>
+
+      <div class="mt-8 grid gap-5 md:grid-cols-3">
+        <div class="reveal anim-slide-left card-base grad-card-green overflow-hidden p-3.5">
+          <div class="relative aspect-[9/16] w-full overflow-hidden rounded-xl border border-white/10 bg-black/40">
+            <img src="screenshots/screen-1.png" alt="Control Panel" class="h-full w-full object-cover" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';" />
+            <div class="hidden h-full w-full flex-col justify-between p-4 text-left" style="display:none;">
+              <span class="w-fit rounded-full bg-emerald-400/20 px-2.5 py-0.5 text-[10px] font-bold text-emerald-300">LAMP ON</span>
+              <div class="space-y-2 text-xs">
+                <div class="flex justify-between rounded-lg bg-white/10 px-3 py-2"><span>Clean Feed</span><span class="font-bold text-emerald-400">ON</span></div>
+                <div class="flex justify-between rounded-lg bg-white/10 px-3 py-2"><span>Hide Stories</span><span class="font-bold text-emerald-400">ON</span></div>
+                <div class="flex justify-between rounded-lg bg-white/10 px-3 py-2"><span>Strict Mode</span><span class="font-bold text-sky-300">LOCKED</span></div>
+              </div>
+            </div>
+          </div>
+          <h3 class="mt-3 text-sm font-bold text-white" data-i18n="s1Title">Control Panel &amp; Lamp</h3>
+        </div>
+
+        <div class="reveal anim-zoom-in card-base grad-card-red overflow-hidden p-3.5" style="transition-delay: 80ms;">
+          <div class="relative aspect-[9/16] w-full overflow-hidden rounded-xl border border-white/10 bg-black/40">
+            <img src="screenshots/screen-2.png" alt="Haram Blocker" class="h-full w-full object-cover" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';" />
+            <div class="hidden h-full w-full flex-col items-center justify-center p-4 text-center" style="display:none;">
+              <i data-lucide="shield" class="mb-3 h-10 w-10 text-rose-400"></i>
+              <h4 class="text-sm font-bold text-white">Blocked by Muraqabah</h4>
+              <p class="mt-2 text-xs text-slate-300">“Indeed, Allah is ever an Observer over you.”</p>
+            </div>
+          </div>
+          <h3 class="mt-3 text-sm font-bold text-white" data-i18n="s2Title">Haram Blocker Screen</h3>
+        </div>
+
+        <div class="reveal anim-slide-right card-base grad-card-navy overflow-hidden p-3.5" style="transition-delay: 160ms;">
+          <div class="relative aspect-[9/16] w-full overflow-hidden rounded-xl border border-white/10 bg-black/40">
+            <img src="screenshots/screen-3.png" alt="Parental Control" class="h-full w-full object-cover" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';" />
+            <div class="hidden h-full w-full flex-col justify-between p-4 text-left" style="display:none;">
+              <span class="w-fit rounded-full bg-sky-400/20 px-2.5 py-0.5 text-[10px] font-bold text-sky-300">PARENTAL SYNC</span>
+              <div class="space-y-2 text-xs">
+                <div class="rounded-lg bg-white/10 p-2.5 font-semibold text-white">Uninstall Protect: Armed</div>
+                <div class="rounded-lg bg-white/10 p-2.5 font-semibold text-sky-300">FB Install Blocker: Active</div>
+              </div>
+            </div>
+          </div>
+          <h3 class="mt-3 text-sm font-bold text-white" data-i18n="s3Title">Advanced &amp; Parental Lock</h3>
+        </div>
+      </div>
+    </section>
+
+    <!-- Installation Guide -->
+    <section id="install" class="mx-auto max-w-5xl px-4 py-14 sm:px-6 sm:py-16">
+      <div class="reveal anim-fade-up max-w-xl text-left">
+        <span class="text-sm font-extrabold uppercase tracking-wider text-amber-300" data-i18n="eyebrowInstall">Install Guide</span>
+        <h2 class="hero-title mt-2 text-2xl font-extrabold text-white sm:text-4xl" data-i18n="installTitle">
+          Install in 4 quick steps.
+        </h2>
+      </div>
+
+      <!-- Install Guide Video Section (Right below Install Guide heading) -->
+      <div class="reveal anim-zoom-in mt-8">
+        <div class="card-base grad-card-glass overflow-hidden p-2 sm:p-3">
+          <div class="flex items-center justify-between px-3 py-2">
+            <span class="text-xs font-semibold text-slate-300" data-i18n="installVidHeader">Video Setup Guide</span>
+            <button
+              id="install-sound-btn"
+              type="button"
+              class="btn-glass-pill inline-flex items-center gap-1.5 rounded-full px-3 py-1 text-[11px] font-bold"
+            >
+              <i data-lucide="volume-x" class="h-3.5 w-3.5"></i>
+              <span id="install-sound-text" data-i18n="tapSound">Tap for sound</span>
+            </button>
+          </div>
+          <div class="relative aspect-video w-full overflow-hidden rounded-2xl bg-black/50">
+            <video id="install-video" class="hidden h-full w-full object-cover" preload="auto" playsinline muted loop controls>
+            <source src="video/install-guide.mp4" type="video/mp4" />
+            </video>
+            <div id="install-video-placeholder" class="flex h-full w-full flex-col items-center justify-center p-5 text-center">
+              <i data-lucide="play-circle" class="mb-2 h-10 w-10 text-amber-300"></i>
+              <h3 class="text-sm font-bold text-white sm:text-base" data-i18n="installVidTitle">Step-by-Step Install &amp; Setup Video</h3>
+              <p class="mt-1.5 text-xs text-slate-400" data-i18n="installVidHint">Add <code class="rounded bg-white/10 px-1.5 py-0.5 font-mono-code text-emerald-300">video/install-guide.mp4</code> to show your install walkthrough here.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="mt-6 grid gap-4 sm:grid-cols-2">
+        <div class="reveal anim-slide-left card-base grad-card-navy p-5">
+          <span class="text-xs font-bold text-sky-300">STEP 01</span>
+          <h3 class="mt-1 text-base font-bold text-white" data-i18n="st1Title">Download APK</h3>
+          <p class="mt-1 text-xs text-slate-300 sm:text-sm" data-i18n="st1Desc">Download the APK and allow "Install from Unknown Sources" when prompted.</p>
+        </div>
+
+        <div class="reveal anim-slide-right card-base grad-card-rose p-5">
+          <span class="text-xs font-bold text-amber-300">STEP 02</span>
+          <h3 class="mt-1 text-base font-bold text-white" data-i18n="st2Title">Play Protect Notice</h3>
+          <p class="mt-1 text-xs text-slate-300 sm:text-sm" data-i18n="st2Desc">Tap <strong>More details → Install anyway</strong> (or pause Play Protect briefly during install).</p>
+        </div>
+
+        <div class="reveal anim-slide-left card-base grad-card-pink p-5">
+          <span class="text-xs font-bold text-pink-300">STEP 03</span>
+          <h3 class="mt-1 text-base font-bold text-white" data-i18n="st3Title">Allow Restricted Settings</h3>
+          <p class="mt-1 text-xs text-slate-300 sm:text-sm" data-i18n="st3Desc">On Android 13+: <strong>Settings → Apps → Muraqabah → ⋮ → Allow restricted settings</strong>.</p>
+        </div>
+
+        <div class="reveal anim-slide-right card-base grad-card-green p-5">
+          <span class="text-xs font-bold text-emerald-300">STEP 04</span>
+          <h3 class="mt-1 text-base font-bold text-white" data-i18n="st4Title">Enable Accessibility</h3>
+          <p class="mt-1 text-xs text-slate-300 sm:text-sm" data-i18n="st4Desc">Tap the <strong>💡 Lamp icon</strong>, pull the gold cord to unlock Settings, and follow the Quick Tour to enable <strong>Accessibility</strong> &amp; protections.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Safety & Privacy -->
+    <section id="safety" class="mx-auto max-w-5xl px-4 py-14 sm:px-6 sm:py-16">
+      <div class="reveal anim-fade-up max-w-xl text-left">
+        <span class="text-sm font-extrabold uppercase tracking-wider text-sky-300" data-i18n="eyebrowSafety">Safety &amp; Privacy</span>
+        <h2 class="hero-title mt-2 text-2xl font-extrabold text-white sm:text-4xl" data-i18n="safetyTitle">
+          100% Open-Source &amp; On-Device.
+        </h2>
+      </div>
+
+      <div class="mt-8 grid gap-4 md:grid-cols-2">
+        <div class="reveal anim-fade-up card-base grad-card-sky p-6">
+          <h3 class="text-base font-bold text-white" data-i18n="safeAccTitle">Why Accessibility Service?</h3>
+          <p class="mt-2 text-xs leading-relaxed text-slate-300 sm:text-sm" data-i18n="safeAccDesc">
+            Used strictly on-device for Haram Blocker, Uninstall Protect, and FB Install Blocker. Even when reading the browser bar or screen text to block harmful pages, zero information is ever leaked, logged, sent, or received over the internet—everything stays 100% on your phone.
+          </p>
+        </div>
+
+        <div class="reveal anim-fade-up card-base grad-card-green p-6" style="transition-delay: 80ms;">
+          <h3 class="text-base font-bold text-white" data-i18n="safeAccntTitle">Account &amp; Firebase Security</h3>
+          <p class="mt-2 text-xs leading-relaxed text-slate-300 sm:text-sm" data-i18n="safeAccntDesc">
+            Account creation is completely optional (only needed for Cloud Parental Control). All synced data is protected by Google Firebase's high-grade encryption in transit and at rest, keeping breach risk minimal. Even the developer cannot view your passwords, messages, or personal browsing—Firestore stores only your username, daily usage minutes, and parent approval.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Premium Glass Get Muraqabah Card (Placed BEFORE All Versions) -->
+    <section class="mx-auto max-w-5xl px-4 pt-6 pb-8 sm:px-6">
+      <div class="reveal anim-zoom-in card-base card-premium-glass p-7 sm:p-10">
+        <h2 class="max-w-lg text-2xl font-extrabold leading-[1.1] tracking-[-0.02em] text-white sm:text-4xl" data-i18n="ctaBottomTitle">
+          Your digital peace is one click away.
+        </h2>
+        <p class="font-bn mt-3.5 max-w-xl text-base font-bold leading-relaxed text-amber-300 sm:text-lg" data-i18n="ctaBottomBn">
+          মনোযোগ থাকুক কল্যাণে, চোখ ও মন থাকুক নিরাপদ। ফ্রি, ওপেন সোর্স, সবার জন্য।
+        </p>
+        <div class="mt-6 flex flex-row flex-wrap items-center gap-2.5 sm:gap-3">
+          <button
+            id="main-download-btn"
+            type="button"
+            class="btn-green-glow inline-flex items-center gap-1.5 rounded-full px-5 py-3 text-xs font-bold sm:px-6 sm:py-3.5 sm:text-sm"
+          >
+            <i data-lucide="download" class="h-4 w-4"></i>
+            <span data-i18n="ctaGetBtn">Get Muraqabah</span>
+          </button>
+          <a
+            href="https://github.com/shahriarnafissiam/Muraqabah-Android"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="btn-violet-glow inline-flex items-center gap-1.5 rounded-full px-5 py-3 text-xs font-bold sm:px-6 sm:py-3.5 sm:text-sm"
+          >
+            <i data-lucide="github" class="h-4 w-4"></i>
+            <span data-i18n="ctaStarBtn">Star on GitHub</span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- All Versions & Release Archive (Shows Latest + Dropdown for Older Versions) -->
+    <section id="download" class="mx-auto max-w-5xl px-4 pb-16 pt-4 sm:px-6">
+      <div class="reveal anim-fade-up card-base grad-card-navy p-6 sm:p-8">
+        <div class="flex flex-col justify-between gap-3 sm:flex-row sm:items-center">
+          <div>
+            <h2 class="text-xl font-extrabold text-white sm:text-2xl" data-i18n="dlTitle">All Versions &amp; Releases</h2>
+            <p class="mt-1 text-xs text-slate-300 sm:text-sm" data-i18n="dlDesc">Direct consistently signed APK from GitHub Releases—with an in-screen updater for conflict-free future updates.</p>
+          </div>
+          <span id="releases-sync-badge" class="w-fit rounded-full bg-white/10 px-3 py-1 text-[11px] font-semibold text-emerald-300">Syncing…</span>
+        </div>
+
+        <div id="releases" class="mt-6 space-y-3">
+          <div id="latest-release-box">
+            <div class="rounded-xl border border-white/10 bg-black/30 p-3.5 text-xs text-slate-400">Loading latest release…</div>
+          </div>
+
+          <!-- Dropdown Toggle for Older Versions -->
+          <div id="older-versions-wrap" class="hidden">
+            <button
+              id="toggle-older-btn"
+              type="button"
+              class="flex w-full items-center justify-between rounded-xl border border-white/15 bg-white/5 px-4 py-3 text-xs font-bold text-slate-200 transition hover:border-emerald-400/40 hover:bg-white/10 sm:text-sm"
+            >
+              <span id="toggle-older-label">Previous Versions</span>
+              <i data-lucide="chevron-down" id="toggle-older-icon" class="h-4 w-4 text-emerald-300 transition-transform duration-200"></i>
+            </button>
+            <div id="older-versions-list" class="mt-2.5 hidden space-y-2.5"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="border-t border-white/10 bg-black/40 py-7">
+    <div class="mx-auto flex max-w-5xl flex-col items-center justify-between gap-3 px-4 text-xs text-slate-400 sm:flex-row sm:px-6">
+      <span>Muraqabah · Built by <a href="https://github.com/shahriarnafissiam" target="_blank" rel="noopener noreferrer" class="text-emerald-400 hover:underline">Shahriar Nafis Siam</a></span>
+      <a href="https://github.com/shahriarnafissiam/Muraqabah-Android" target="_blank" rel="noopener noreferrer" class="text-slate-300 hover:text-white">GitHub Repository</a>
+    </div>
+  </footer>
+
+  <!-- Interactive Preview Modal -->
+  <div id="sim-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/75 p-4 backdrop-blur-sm">
+    <div class="card-base grad-card-navy w-full max-w-md p-6">
+      <div class="flex items-center justify-between border-b border-white/15 pb-3">
+        <span class="font-bold text-white" data-i18n="simTitle">Muraqabah Preview</span>
+        <button id="close-sim-btn" type="button" class="rounded-lg p-1 text-slate-300 hover:bg-white/10"><i data-lucide="x" class="h-5 w-5"></i></button>
+      </div>
+      <div class="mt-4 space-y-2.5 text-sm">
+        <label class="flex items-center justify-between rounded-xl bg-black/35 p-3"><span>Clean Feed</span><input type="checkbox" checked class="sim-toggle h-4 w-4 accent-emerald-400" /></label>
+        <label class="flex items-center justify-between rounded-xl bg-black/35 p-3"><span>Hide Stories</span><input type="checkbox" checked class="sim-toggle h-4 w-4 accent-emerald-400" /></label>
+        <label class="flex items-center justify-between rounded-xl bg-black/35 p-3"><span>Haram Blocker</span><input type="checkbox" checked class="sim-toggle h-4 w-4 accent-emerald-400" /></label>
+        <label class="flex items-center justify-between rounded-xl bg-black/35 p-3"><span>FB Install Blocker</span><input type="checkbox" checked class="sim-toggle h-4 w-4 accent-emerald-400" /></label>
+      </div>
+      <div id="sim-status" class="mt-4 rounded-xl bg-emerald-400/15 p-3 text-xs text-emerald-200">All 4 protections active.</div>
+    </div>
+  </div>
+
+  <div id="toast" class="fixed bottom-5 right-5 z-50 hidden rounded-xl border border-white/20 bg-black/85 px-4 py-3 text-xs text-white shadow-xl"></div>
+
+  <script>
+    const REPO = "shahriarnafissiam/Muraqabah-Android";
+    const API_REPO = `https://api.github.com/repos/${REPO}`;
+    const API_RELEASES = `https://api.github.com/repos/${REPO}/releases`;
+    let latestApkUrl = `https://github.com/${REPO}/releases`;
+    let currentLang = "en";
+
+    /* Continuous Pixel-by-Pixel Scroll Background Mixing: Navy -> Red -> Green -> Yellow -> Deep Navy */
+    const pal = [
+      [14, 58, 52],   // Serene Deep Teal-Emerald (Top)
+      [14, 38, 68],   // Calm Midnight Navy
+      [11, 52, 46],   // Soft Emerald Slate
+      [16, 34, 62]    // Deep Navy
+    ];
+    const rootStyle = document.documentElement.style;
+    function mix(a, b, t) { return a.map((v, i) => Math.round(v + (b[i] - v) * t)); }
+    function paintBackground() {
+      const max = document.body.scrollHeight - window.innerHeight || 1;
+      const p = Math.min(1, Math.max(0, window.scrollY / max)) * (pal.length - 1);
+      const i = Math.min(pal.length - 2, Math.floor(p));
+      const c = mix(pal[i], pal[i + 1], p - i);
+      rootStyle.setProperty("--c1", `rgb(${c.join(",")})`);
+      rootStyle.setProperty("--c2", `rgb(${c.map((v) => Math.round(v * 0.14)).join(",")})`);
+    }
+    window.addEventListener("scroll", paintBackground, { passive: true });
+    paintBackground();
+
+    const I18N = {
+      en: {
+        navFeatures: "Features",
+        navAbout: "About App",
+        navInstall: "Install",
+        navSafety: "Safety & Privacy",
+        navReleases: "Versions",
+        navDownload: "Download",
+        heroTitle: 'Stay safe from <span class="text-grad-hero">digital fitnah.</span>',
+        heroSubBn: "ডিজিটাল ফিতনা ও অপ্রয়োজনীয় স্ক্রলিং থেকে নিজেকে সুরক্ষিত রাখুন।",
+        heroDesc: "Muraqabah is a distraction-free Facebook &amp; digital guard for Android. It removes Reels, Stories, and algorithmic clutter, enforces mindful breaks, and blocks adult &amp; betting sites across browsers, YouTube, and Telegram.",
+        btnGithub: "View on GitHub",
+        statDl: "Total Downloads",
+        statVis: "Total Visitors",
+        statStars: "GitHub Stars",
+        statRel: "Total Releases",
+        videoHeader: "App Walkthrough",
+        tapSound: "Tap for sound",
+        videoTitle: "See Muraqabah in Action",
+        videoBtn: "Interactive UI Preview",
+        eyebrowFeatures: "Core Features",
+        featHeading: "Smart protection, zero distraction.",
+        f1Title: "Haram Blocker",
+        f1Desc: "Closes adult & betting sites in any browser (Incognito too) with 100 custom keywords.",
+        f2Title: "Zero-Blink Clean Feed",
+        f2Desc: "Hides Facebook feed posts before render, removes Reels, Watch &amp; algorithmic suggestions, and keeps only purposeful browsing.",
+        f3Title: "Strict Mode & Uninstall Lock",
+        f3Desc: "Prevents uninstalling Muraqabah, clearing data, or turning off Accessibility—protected by Strict Mode, Timer Lock, or Parental PIN, plus Usage Break reminders.",
+        f4Title: "Messenger & Stories",
+        f4Desc: "Control Stories independently from Clean Feed and block Messenger icons, chat popups &amp; /messages tabs permanently or for up to 3 hours.",
+        f5Title: "FB Blocker &amp; Private DNS",
+        f5Desc: "Stops Facebook & Lite installation from Play Store or APK installers.",
+        f6Title: "Cloud Parental Control",
+        f6Desc: "Link a guardian account for daily usage sync, remote lock/unlock, and password-protected approval—plus an 11-step Quick Tour &amp; in-screen APK updater.",
+        eyebrowAbout: "About App",
+        aboutTitle: "Clean, bilingual interface.",
+        s1Title: "Control Panel & Lamp",
+        s2Title: "Haram Blocker Screen",
+        s3Title: "Advanced & Parental Lock",
+        eyebrowInstall: "Install Guide",
+        installTitle: "Install in 4 quick steps.",
+        st1Title: "Download APK",
+        st1Desc: 'Download the APK and allow "Install from Unknown Sources" when prompted.',
+        st2Title: "Play Protect Notice",
+        st2Desc: "Tap <strong>More details → Install anyway</strong> (or pause Play Protect briefly during install).",
+        st3Title: "Allow Restricted Settings",
+        st3Desc: "On Android 13+: <strong>Settings → Apps → Muraqabah → ⋮ → Allow restricted settings</strong>.",
+        st4Title: "Enable Accessibility",
+        st4Desc: "Tap the <strong>💡 Lamp icon</strong>, pull the gold cord to unlock Settings, and follow the Quick Tour to enable <strong>Accessibility</strong> &amp; protections.",
+        eyebrowSafety: "Safety & Privacy",
+        safetyTitle: "100% Open-Source & On-Device.",
+        safeAccTitle: "Why Accessibility Service?",
+        safeAccDesc: "Used strictly on-device for Haram Blocker, Uninstall Protect, and FB Install Blocker. Even when reading the browser bar or screen text to block harmful pages, zero information is ever leaked, logged, sent, or received over the internet—everything stays 100% on your phone.",
+        safeAccntTitle: "Account & Firebase Security",
+        safeAccntDesc: "Account creation is completely optional (only needed for Cloud Parental Control). All synced data is protected by Google Firebase's high-grade encryption in transit and at rest, keeping breach risk minimal. Even the developer cannot view your passwords, messages, or personal browsing—Firestore stores only your username, daily usage minutes, and parent approval.",
+        dlTitle: "All Versions &amp; Releases",
+        dlDesc: "Direct consistently signed APK from GitHub Releases—with an in-screen updater for conflict-free future updates.",
+        prevTitle: "All Versions & Release History",
+        simTitle: "Muraqabah Preview",
+        heroFootNote: "Signed with a consistent release key for seamless in-app updates. Works on Android 8.0 and above.",
+        ctaBottomTitle: "Your digital peace is one click away.",
+        ctaBottomBn: "মনোযোগ থাকুক কল্যাণে, চোখ ও মন থাকুক নিরাপদ। ফ্রি, ওপেন সোর্স, সবার জন্য।",
+        ctaGetBtn: "Get Muraqabah",
+        ctaStarBtn: "Star on GitHub",
+        installVidHeader: "Video Setup Guide",
+        installVidTitle: "Step-by-Step Install &amp; Setup Video",
+        installVidHint: 'Add <code class="rounded bg-white/10 px-1.5 py-0.5 font-mono-code text-emerald-300">video/install-guide.mp4</code> to show your install walkthrough here.'
+      },
+      bn: {
+        navFeatures: "ফিচার",
+        navAbout: "অ্যাপ পরিচিতি",
+        navInstall: "ইনস্টল",
+        navSafety: "সেফটি ও প্রাইভেসি",
+        navReleases: "ভার্সন",
+        navDownload: "ডাউনলোড",
+        heroTitle: 'ডিজিটাল ফিতনা থেকে <span class="text-grad-hero">নিরাপদ থাকুন।</span>',
+        heroSubBn: "অপ্রয়োজনীয় স্ক্রলিং ও হারাম কনটেন্ট থেকে নিজেকে ও পরিবারকে বাঁচান।",
+        heroDesc: "অ্যান্ড্রয়েডের জন্য ক্লিন ফেসবুক ফিড, সিস্টেম-ওয়াইড হারাম ব্লকার এবং টেম্পার-প্রুফ প্যারেন্টাল কন্ট্রোল।",
+        btnGithub: "GitHub দেখুন",
+        statDl: "মোট ডাউনলোড",
+        statVis: "মোট ভিজিটর",
+        statStars: "GitHub স্টার",
+        statRel: "মোট রিলিজ",
+        videoHeader: "অ্যাপ ডেমো",
+        tapSound: "সাউন্ড চালু করুন",
+        videoTitle: "মুরাকাবাহ যেভাবে কাজ করে",
+        videoBtn: "ইন্টারেক্টিভ প্রিভিউ",
+        eyebrowFeatures: "মূল ফিচার",
+        featHeading: "স্মার্ট সুরক্ষা, মনোযোগ-বান্ধব।",
+        f1Title: "হারাম ব্লকার",
+        f1Desc: "স্মার্ট কনটেক্সট ফিল্টারসহ যেকোনো ব্রাউজারে (ইনকগনিটোসহ), ইউটিউব ও টেলিগ্রামে (৩০ms আল্ট্রা-স্ক্যান) পর্ন ও বেটিং সাইট ব্লক করে; সাথে কাস্টম কিওয়ার্ড ও কুরআন-হাদিস স্মরণ।",
+        f2Title: "জিরো-ব্লিঙ্ক ক্লিন ফিড",
+        f2Desc: "পোস্ট লোড হওয়ার আগেই ফিড লুকিয়ে ফেলে, রিলস, ওয়াচ ও অপ্রয়োজনীয় সাজেশন সরিয়ে শুধু দরকারি ব্রাউজিং চালু রাখে।",
+        f3Title: "Strict Mode ও আনইনস্টল লক",
+        f3Desc: "Strict Mode, টাইমার লক বা প্যারেন্টাল কন্ট্রোল চালু থাকলে অ্যাপ আনইনস্টল, ডেটা ক্লিয়ার ও Accessibility বন্ধ করা আটকে দেয়; সাথে কাস্টম Usage Break রিমাইন্ডার।",
+        f4Title: "মেসেঞ্জার ও স্টোরিজ",
+        f4Desc: "ক্লিন ফিড ছাড়াও আলাদাভাবে স্টোরিজ লুকানোর টগল এবং মেসেঞ্জার আইকন, চ্যাট পপ-আপ ও /messages পেজ স্থায়ী বা সর্বোচ্চ ৩ ঘণ্টার জন্য ব্লক করার সুবিধা।",
+        f5Title: "FB ব্লকার ও Private DNS",
+        f5Desc: "লক অবস্থায় Play Store বা APK থেকে Facebook ইনস্টল আটকে দেয় এবং নেটওয়ার্ক-লেভেল Private DNS (Extended Protection) দিয়ে ২৪/৭ সুরক্ষা বজায় রাখে।",
+        f6Title: "ক্লাউড প্যারেন্টাল কন্ট্রোল",
+        f6Desc: "অভিভাবক অ্যাকাউন্ট লিংক করে দৈনিক ব্যবহার সিঙ্ক, রিমোট লক-আনলক ও পাসওয়ার্ড-সুরক্ষিত অনুমতি; সাথে ১১ ধাপের কুইক ট্যুর ও ইন-স্ক্রিন APK আপডেটার।",
+        eyebrowAbout: "অ্যাপ পরিচিতি",
+        aboutTitle: "পরিচ্ছন্ন ও দ্বিভাষিক ইন্টারফেস।",
+        s1Title: "কন্ট্রোল প্যানেল ও ল্যাম্প",
+        s2Title: "হারাম ব্লকার স্ক্রিন",
+        s3Title: "অ্যাডভান্সড ও প্যারেন্টাল লক",
+        eyebrowInstall: "ইনস্টল গাইড",
+        installTitle: "৪টি সহজ ধাপে ইনস্টল করুন।",
+        st1Title: "APK ডাউনলোড",
+        st1Desc: 'APK ডাউনলোড করে চাইলে "Install from Unknown Sources" অনুমতি দিন।',
+        st2Title: "Play Protect সতর্কতা",
+        st2Desc: "<strong>More details → Install anyway</strong> চাপুন (অথবা সাময়িক Play Protect বন্ধ রাখুন)।",
+        st3Title: "Allow Restricted Settings",
+        st3Desc: "Android 13+-এ: <strong>Settings → Apps → Muraqabah → ⋮ → Allow restricted settings</strong>।",
+        st4Title: "Accessibility চালু করুন",
+        st4Desc: "<strong>💡 ল্যাম্প বাটনে</strong> ট্যাপ করে সোনালি দড়ি টেনে সেটিংস খুলুন এবং কুইক ট্যুর অনুসরণ করে <strong>Accessibility</strong> ও সুরক্ষা চালু করুন।",
+        eyebrowSafety: "সেফটি ও প্রাইভেসি",
+        safetyTitle: "১০০% ওপেন-সোর্স ও অন-ডিভাইস।",
+        safeAccTitle: "Accessibility Service কেন?",
+        safeAccDesc: "এটি কেবল ফোনের ভেতরে হারাম ব্লকার, আনইনস্টল প্রোটেক্ট ও ফেসবুক ইনস্টল ব্লকারের জন্য কাজ করে। খারাপ সাইট শনাক্ত করতে স্ক্রিন বা ব্রাউজারের টেক্সট পড়লেও কোনো তথ্য লিক হয় না এবং ইন্টারনেটের মাধ্যমে কোনো ডেটা পাঠানো বা গ্রহণ করা হয় না—সবকিছু ১০০% আপনার ফোনেই থাকে।",
+        safeAccntTitle: "অ্যাকাউন্ট ও Firebase নিরাপত্তা",
+        safeAccntDesc: "অ্যাকাউন্ট তৈরি করা সম্পূর্ণ ঐচ্ছিক (শুধুমাত্র ক্লাউড প্যারেন্টাল কন্ট্রোল ব্যবহার করলে প্রয়োজন)। সিঙ্ক করা তথ্য Google Firebase-এর হাই-লেভেল এনক্রিপশন (TLS ও সার্ভার-সাইড এনক্রিপশন) দ্বারা সুরক্ষিত থাকে, ফলে তথ্য ফাঁস বা ব্রিচ হওয়ার ঝুঁকি খুবই কম। এমনকি ডেভেলপারও আপনার পাসওয়ার্ড, মেসেজ বা ব্রাউজিং তথ্য দেখতে পান না—Firestore-এ শুধু ইউজারনেম, দৈনিক ব্যবহারের সময় এবং প্যারেন্ট অ্যাপ্রুভাল সংরক্ষিত থাকে।",
+        dlTitle: "সব ভার্সন ও রিলিজ",
+        dlDesc: "GitHub Releases থেকে সরাসরি একই কী দিয়ে সাইন করা APK—কনফ্লিক্ট ছাড়াই ইন-স্ক্রিন আপডেটারের মাধ্যমে আপডেট হবে।",
+        prevTitle: "আগের ভার্সনগুলো",
+        simTitle: "মুরাকাবাহ প্রিভিউ",
+        heroFootNote: "কনফ্লিক্ট-মুক্ত ইন-অ্যাপ আপডেটের জন্য স্থায়ী কী দিয়ে সাইন করা। Android 8.0+ সমর্থিত।",
+        ctaBottomTitle: "আপনার ডিজিটাল প্রশান্তি মাত্র এক ক্লিক দূরে।",
+        ctaBottomBn: "মনোযোগ থাকুক কল্যাণে, চোখ ও মন থাকুক নিরাপদ। ফ্রি, ওপেন সোর্স, সবার জন্য।",
+        ctaGetBtn: "Get Muraqabah",
+        ctaStarBtn: "GitHub-এ স্টার দিন",
+        installVidHeader: "ভিডিও সেটআপ গাইড",
+        installVidTitle: "ধাপে ধাপে ইনস্টল ও সেটআপ ভিডিও",
+        installVidHint: 'ইনস্টল গাইড ভিডিও দেখাতে <code class="rounded bg-white/10 px-1.5 py-0.5 font-mono-code text-emerald-300">video/install-guide.mp4</code> ফাইলটি যোগ করুন।'
+      }
+    };
+
+    function applyLanguage(lang) {
+      currentLang = lang;
+      const dict = I18N[lang];
+      document.documentElement.lang = lang === "bn" ? "bn" : "en";
+      document.getElementById("lang-label").textContent = lang === "bn" ? "EN" : "বাংলা";
+      document.querySelectorAll("[data-i18n]").forEach((el) => {
+        const key = el.getAttribute("data-i18n");
+        if (dict[key]) el.innerHTML = dict[key];
+      });
+    }
+    document.getElementById("lang-toggle-btn").addEventListener("click", () => applyLanguage(currentLang === "en" ? "bn" : "en"));
+
+    function showToast(msg) {
+      const t = document.getElementById("toast");
+      t.textContent = msg;
+      t.classList.remove("hidden");
+      clearTimeout(window.__toastTimer);
+      window.__toastTimer = setTimeout(() => t.classList.add("hidden"), 3500);
+    }
+
+    function animateCountIfPositive(el, target) {
+      const n = Number(target) || 0;
+      if (n <= 0) { el.textContent = "0"; return; }
+      const start = performance.now();
+      (function step(now) {
+        const progress = Math.min((now - start) / 1400, 1);
+        const eased = 1 - Math.pow(1 - progress, 3);
+        el.textContent = Math.floor(eased * n).toLocaleString();
+        if (progress < 1) requestAnimationFrame(step);
+        else el.textContent = n.toLocaleString();
+      })(start);
+    }
+
+    const revealObserver = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add("in-view");
+            revealObserver.unobserve(entry.target);
+          }
+        });
+      },
+      { threshold: 0.1, rootMargin: "0px 0px -20px 0px" }
+    );
+    document.querySelectorAll(".reveal").forEach((el) => revealObserver.observe(el));
+
+    async function syncGitHubData() {
+      const badge = document.getElementById("releases-sync-badge");
+            try {
+        const [repoRes, relRes] = await Promise.all([fetch(API_REPO), fetch(API_RELEASES)]);
+        if (repoRes.ok) {
+          const repoData = await repoRes.json();
+          animateCountIfPositive(document.getElementById("stat-stars"), repoData.stargazers_count || 0);
+        }
+        if (relRes.ok) {
+          const releases = await relRes.json();
+          if (Array.isArray(releases) && releases.length > 0) {
+            let totalDownloads = 0;
+            releases.forEach((rel) => (rel.assets || []).forEach((a) => (totalDownloads += Number(a.download_count || 0))));
+            animateCountIfPositive(document.getElementById("stat-downloads"), totalDownloads);
+            animateCountIfPositive(document.getElementById("stat-releases"), releases.length);
+
+            const latest = releases[0];
+            const latestTag = latest.tag_name || "v10.8";
+            document.getElementById("hero-badge-text").textContent = `${latestTag} · Android 8.0+ · Open Source`;
+            const apkAsset = (latest.assets || []).find((a) => /\.apk$/i.test(a.name)) || (latest.assets || [])[0];
+            if (apkAsset && apkAsset.browser_download_url) {
+              latestApkUrl = apkAsset.browser_download_url;
+              document.getElementById("hero-download-label").textContent = `Download ${latestTag}`;
+            }
+
+            badge.textContent = `${releases.length} releases`;
+            const renderCard = (rel, isLatest) => {
+              const asset = (rel.assets || []).find((a) => /\.apk$/i.test(a.name)) || (rel.assets || [])[0];
+              const dlUrl = asset ? asset.browser_download_url : rel.html_url;
+              const dlCount = (rel.assets || []).reduce((s, a) => s + (a.download_count || 0), 0);
+              const dateStr = rel.published_at ? new Date(rel.published_at).toLocaleDateString() : "";
+              return `
+                <div class="flex flex-col justify-between gap-2.5 rounded-xl border ${isLatest ? "border-emerald-400/40 bg-emerald-400/10" : "border-white/10 bg-black/30"} p-3.5 sm:flex-row sm:items-center">
+                  <div>
+                    <div class="flex items-center gap-2">
+                      <span class="text-sm font-bold text-white">${rel.name || rel.tag_name}</span>
+                      <span class="rounded-full bg-white/10 px-2 py-0.5 text-[10px] font-semibold text-emerald-300">${rel.tag_name}</span>
+                      ${isLatest ? '<span class="rounded-full border border-emerald-300/50 bg-emerald-400/20 px-2 py-0.5 text-[10px] font-bold uppercase tracking-wider text-emerald-200">LATEST</span>' : ""}
+                    </div>
+                    <div class="text-xs text-slate-400">${dateStr}${dlCount > 0 ? ` · ${dlCount.toLocaleString()} downloads` : ""}</div>
+                  </div>
+                  <a href="${dlUrl}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center gap-1.5 rounded-full ${isLatest ? "btn-green-glow" : "border border-white/20 bg-white/10 text-white hover:bg-white/20"} px-4 py-1.5 text-xs font-bold">
+                    <i data-lucide="download" class="h-3.5 w-3.5"></i>
+                    <span>Download</span>
+                  </a>
+                </div>
+              `;
+            };
+
+            const latestBox = document.getElementById("latest-release-box");
+            const olderWrap = document.getElementById("older-versions-wrap");
+            const olderList = document.getElementById("older-versions-list");
+            const olderLabel = document.getElementById("toggle-older-label");
+
+            latestBox.innerHTML = renderCard(releases[0], true);
+            const older = releases.slice(1);
+            if (older.length > 0) {
+              olderWrap.classList.remove("hidden");
+              olderLabel.textContent = `Previous Versions (${older.length})`;
+              olderList.innerHTML = older.map((r) => renderCard(r, false)).join("");
+            }
+            if (window.lucide) lucide.createIcons();
+          }
+        }
+      } catch (e) {
+        badge.textContent = "GitHub offline";
+      }
+    }
+
+    // Real Visitor Counter (counterapi.dev)
+    (function () {
+      try {
+        const seen = localStorage.getItem("mq_seen");
+        fetch(`https://api.counterapi.dev/v1/muraqabah-site-shahriar/visits/${seen ? "" : "up"}`)
+          .then((r) => r.json())
+          .then((d) => {
+            if (d && d.count > 0) {
+              localStorage.setItem("mq_seen", "1");
+              animateCountIfPositive(document.getElementById("stat-visitors"), d.count);
+            }
+          })
+          .catch(() => {});
+      } catch (e) {}
+    })();
+
+    function triggerDownload() { window.open(latestApkUrl, "_blank", "noopener,noreferrer"); }
+    document.getElementById("hero-download-btn").addEventListener("click", triggerDownload);
+    document.getElementById("main-download-btn").addEventListener("click", triggerDownload);
+    const toggleOlderBtn = document.getElementById("toggle-older-btn");
+    if (toggleOlderBtn) {
+      toggleOlderBtn.addEventListener("click", () => {
+        const list = document.getElementById("older-versions-list");
+        const icon = document.getElementById("toggle-older-icon");
+        const isOpen = !list.classList.contains("hidden");
+        list.classList.toggle("hidden", isOpen);
+        if (icon) icon.style.transform = isOpen ? "" : "rotate(180deg)";
+      });
+    }
+
+    const mobileMenuBtn = document.getElementById("mobile-menu-btn");
+    const mobileMenu = document.getElementById("mobile-menu");
+    mobileMenuBtn.addEventListener("click", () => mobileMenu.classList.toggle("hidden"));
+    document.querySelectorAll(".mobile-nav-link").forEach((l) => l.addEventListener("click", () => mobileMenu.classList.add("hidden")));
+
+    const videoEl = document.getElementById("demo-video");
+    const soundBtn = document.getElementById("video-sound-btn");
+    if (videoEl && videoEl.querySelector("source")) {
+      videoEl.classList.remove("hidden");
+      document.getElementById("video-placeholder").classList.add("hidden");
+    }
+    soundBtn.addEventListener("click", () => {
+      if (videoEl.classList.contains("hidden")) {
+        showToast("Demo video file not attached yet (video/muraqabah-demo.mp4).");
+        return;
+      }
+      videoEl.muted = !videoEl.muted;
+      document.getElementById("video-sound-text").textContent = videoEl.muted ? "Tap for sound" : "Mute";
+    });
+
+    const installVidEl = document.getElementById("install-video");
+    const installSoundBtn = document.getElementById("install-sound-btn");
+    if (installVidEl && installVidEl.querySelector("source")) {
+      installVidEl.classList.remove("hidden");
+      document.getElementById("install-video-placeholder").classList.add("hidden");
+    }
+    installSoundBtn.addEventListener("click", () => {
+      if (installVidEl.classList.contains("hidden")) {
+        showToast("Install video file not attached yet (video/install-guide.mp4).");
+        return;
+      }
+      installVidEl.muted = !installVidEl.muted;
+      document.getElementById("install-sound-text").textContent = installVidEl.muted ? "Tap for sound" : "Mute";
+    });
+let userInteracted = false;
+    const autoScrollVideos = [videoEl, installVidEl].filter(
+      (v) => v && v.querySelector("source")
+    );
+
+    const syncSoundLabel = (vid) => {
+      const lbl = vid.id === "demo-video"
+        ? document.getElementById("video-sound-text")
+        : document.getElementById("install-sound-text");
+      if (lbl) lbl.textContent = vid.muted ? "Tap for sound" : "Mute";
+    };
+
+    // পেজে প্রথমবার যেকোনো জায়গায় ট্যাপ/ক্লিক করলেই চালু ভিডিও আনমিউট হবে
+    const unlockAudioOnce = (e) => {
+      userInteracted = true;
+      if (e.target.closest("#video-sound-btn, #install-sound-btn, video")) return;
+      autoScrollVideos.forEach((vid) => {
+        if (!vid.paused) {
+          vid.muted = false;
+          syncSoundLabel(vid);
+        }
+      });
+    };
+    window.addEventListener("pointerdown", unlockAudioOnce, { once: true });
+
+    if (autoScrollVideos.length && "IntersectionObserver" in window) {
+      const videoObserver = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((entry) => {
+            const vid = entry.target;
+            if (entry.isIntersecting) {
+              vid.muted = !userInteracted;
+              vid.play().catch(() => {
+                vid.muted = true;
+                vid.play().catch(() => {});
+              });
+              syncSoundLabel(vid);
+            } else {
+              vid.pause();
+            }
+          });
+        },
+        { threshold: 0.45 }
+      );
+
+      autoScrollVideos.forEach((vid) => videoObserver.observe(vid));
+    }
+    const simModal = document.getElementById("sim-modal");
+    document.getElementById("preview-interactive-btn").addEventListener("click", () => { simModal.classList.remove("hidden"); simModal.classList.add("flex"); });
+    document.getElementById("close-sim-btn").addEventListener("click", () => { simModal.classList.add("hidden"); simModal.classList.remove("flex"); });
+    simModal.addEventListener("click", (e) => { if (e.target === simModal) { simModal.classList.add("hidden"); simModal.classList.remove("flex"); } });
+    document.querySelectorAll(".sim-toggle").forEach((cb) => {
+      cb.addEventListener("change", () => {
+        const c = document.querySelectorAll(".sim-toggle:checked").length;
+        document.getElementById("sim-status").textContent = `${c} of 4 protections active.`;
+      });
+    });
+
+    if (window.lucide) lucide.createIcons();
+    syncGitHubData();
+  </script>
+</body>
+</html>
