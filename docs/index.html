@@ -1001,20 +1001,37 @@
       }
     }
 
-    // Real Visitor Counter (counterapi.dev)
+    // Real Visitor Counter (with fallback)
     (function () {
-      try {
-        const seen = localStorage.getItem("mq_seen");
-        fetch(`https://api.counterapi.dev/v1/muraqabah-site-shahriar/visits/${seen ? "" : "up"}`)
-          .then((r) => r.json())
-          .then((d) => {
-            if (d && d.count > 0) {
-              localStorage.setItem("mq_seen", "1");
-              animateCountIfPositive(document.getElementById("stat-visitors"), d.count);
-            }
-          })
-          .catch(() => {});
-      } catch (e) {}
+      const el = document.getElementById("stat-visitors");
+      if (!el) return;
+      const seen = localStorage.getItem("mq_seen");
+      const cached = Number(localStorage.getItem("mq_visits_cache") || "0");
+      if (cached > 0) el.textContent = cached.toLocaleString();
+
+      const applyCount = (n) => {
+        if (n > 0) {
+          localStorage.setItem("mq_seen", "1");
+          localStorage.setItem("mq_visits_cache", String(n));
+          animateCountIfPositive(el, n);
+        }
+      };
+
+      const mode = seen ? "get" : "hit";
+      fetch(`https://abacus.jasoncameron.dev/${mode}/muraqabah-android-shahriar/visits`)
+        .then((r) => (r.ok ? r.json() : Promise.reject()))
+        .then((d) => {
+          if (d && typeof d.value === "number") applyCount(d.value);
+          else throw new Error("no value");
+        })
+        .catch(() => {
+          fetch(`https://api.counterapi.dev/v1/muraqabah-site-shahriar/visits/${seen ? "" : "up"}`)
+            .then((r) => (r.ok ? r.json() : Promise.reject()))
+            .then((d) => {
+              if (d && typeof d.count === "number") applyCount(d.count);
+            })
+            .catch(() => {});
+        });
     })();
 
     function triggerDownload() { window.open(latestApkUrl, "_blank", "noopener,noreferrer"); }
